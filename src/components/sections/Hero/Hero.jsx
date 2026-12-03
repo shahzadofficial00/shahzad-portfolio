@@ -1,43 +1,33 @@
 import { profile } from '../../../data/profile.js'
+import Avatar from '../../ui/Avatar.jsx'
 import Button from '../../ui/Button.jsx'
-import HeroVisual from './HeroVisual.jsx'
-import StatsBar from './StatsBar.jsx'
 import './Hero.css'
 
 export default function Hero() {
-  const city = profile.location.split(',')[0]
   return (
     <section id="top" className="hero">
-      <div className="glow g1" />
-      <div className="glow g2" />
-      <div className="grid-bg" />
-
       <div className="container hero-inner">
-        <div>
-          <div className="badge reveal"><span className="pulse" /> Available for new roles</div>
-          <h1 className="reveal">
-            I build <span className="grad">AI agents</span>, apps and the cloud they run on.
-          </h1>
-          <p className="lead reveal">
-            I’m {profile.name}, an AI Engineer and full-stack developer in {city}. I ship production AI agents for
-            real businesses, mobile apps on the stores, web dashboards, and the AWS servers behind them.
+        <div className="hero-text">
+          <p className="hero-role">{profile.role}</p>
+          <h1>{profile.name}</h1>
+          <p className="hero-intro">
+            I build AI agents, mobile apps and web dashboards, and I run the cloud servers they depend on.
+            I’m currently an AI Engineer at <strong>Jaeno AI</strong> in Lahore, where the agents I build take orders
+            and handle sales enquiries for real businesses.
           </p>
-          <div className="hero-cta reveal">
-            <Button href="#work">View my work →</Button>
-            <Button href={profile.cvAI} variant="ghost" download>Download CV</Button>
+          <div className="hero-cta">
+            <Button href={profile.cvAI} download>Download résumé</Button>
+            <Button href="#contact" variant="ghost">Get in touch</Button>
           </div>
-          <div className="hero-social reveal">
-            <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
-            {/* Hidden until the GitHub profile has public repos. */}
-            {/* <a href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a> */}
-            <a href={'mailto:' + profile.email}>Email ↗</a>
+          <div className="hero-links">
+            <a className="text-link" href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+            <a className="text-link" href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
+            <a className="text-link" href={'mailto:' + profile.email}>{profile.email}</a>
           </div>
         </div>
-        <HeroVisual />
-      </div>
-
-      <div className="container">
-        <StatsBar />
+        <div className="hero-photo">
+          <Avatar />
+        </div>
       </div>
     </section>
   )

@@ -1,23 +1,22 @@
 .nav {
-  position: fixed; inset: 0 0 auto; z-index: 50; border-bottom: 1px solid transparent;
-  transition: background .3s, border-color .3s, backdrop-filter .3s;
+  position: sticky; top: 0; z-index: 50; background: var(--nav-bg);
+  backdrop-filter: blur(8px); border-bottom: 1px solid transparent; transition: border-color .2s;
 }
-.nav.scrolled { background: rgba(7, 6, 14, .72); backdrop-filter: blur(16px); border-color: var(--line); }
-.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
-.logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; letter-spacing: -.02em; }
-.logo-mark {
-  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; font-size: 13px;
-  background: linear-gradient(135deg, var(--primary-2), var(--deep)); color: #fff;
-}
-.nav-links { display: flex; align-items: center; gap: 30px; font-size: 15px; color: var(--muted); }
-.nav-links a:not(.btn):hover { color: var(--text); }
-.menu-btn { display: none; background: none; border: 0; color: var(--text); font-size: 24px; }
+.nav.scrolled { border-color: var(--line); }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.logo { font-weight: 600; font-size: 16px; }
+.nav-inner > .nav-links { margin-left: auto; margin-right: 24px; }
+.nav-actions { display: flex; align-items: center; gap: 16px; }
+.nav-links { display: flex; align-items: center; gap: 28px; font-size: 15px; color: var(--muted); }
+.nav-links a:hover { color: var(--text); }
+.nav-cv { color: var(--text); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.menu-btn { display: none; background: none; border: 0; font-size: 15px; font-weight: 500; color: var(--text); }
 
 @media (max-width: 760px) {
   .menu-btn { display: block; }
   .nav-links {
-    position: absolute; top: 72px; left: 0; right: 0; flex-direction: column; gap: 22px; padding: 30px;
-    background: rgba(7, 6, 14, .97); border-bottom: 1px solid var(--line); display: none;
+    position: absolute; top: 64px; left: 0; right: 0; display: none; flex-direction: column; align-items: flex-start;
+    gap: 18px; padding: 24px; background: var(--bg); border-bottom: 1px solid var(--line);
   }
   .nav-links.open { display: flex; }
 }

@@ -1,37 +1,40 @@
 import { profile } from '../../../data/profile.js'
-import Button from '../../ui/Button.jsx'
 import SectionHeader from '../../ui/SectionHeader.jsx'
 import './Contact.css'
 
 const channels = [
-  { label: 'Email', value: profile.email, href: 'mailto:' + profile.email },
   { label: 'Phone', value: profile.phone, href: 'tel:' + profile.phone.replace(/\s/g, '') },
-  { label: 'CV', value: 'AI Engineer ↓', href: profile.cvAI, download: true },
-  { label: 'CV', value: 'React Native ↓', href: profile.cvRN, download: true },
+  { label: 'LinkedIn', value: 'shahzad-sarwar', href: profile.linkedin, external: true },
+  { label: 'Résumé', value: 'AI Engineer (PDF)', href: profile.cvAI, download: true },
+  { label: 'Résumé', value: 'React Native (PDF)', href: profile.cvRN, download: true },
 ]
 
 export default function Contact() {
   return (
     <section id="contact" className="section">
       <div className="container">
-        <div className="contact reveal">
-          <div className="glow g3" />
-          <SectionHeader eyebrow="Contact" title="Let’s build something that works in the real world." />
-          <p className="muted-p">
-            Open to full-time roles and freelance projects in AI engineering, mobile and full-stack development.
-          </p>
-          <div className="contact-cta">
-            <Button href={'mailto:' + profile.email}>Email me</Button>
-            <Button href={profile.linkedin} variant="ghost" external>LinkedIn</Button>
-          </div>
-          <div className="contact-grid">
-            {channels.map((c) => (
-              <a key={c.value} href={c.href} download={c.download}>
-                <small>{c.label}</small><b>{c.value}</b>
-              </a>
-            ))}
-          </div>
-        </div>
+        <SectionHeader
+          title="Contact"
+          lead="I’m open to full-time roles and freelance work in AI engineering, mobile and web development. Email is the quickest way to reach me."
+        />
+        <a className="contact-email" href={'mailto:' + profile.email}>{profile.email}</a>
+        <dl className="contact-list">
+          {channels.map((c) => (
+            <div key={c.value}>
+              <dt>{c.label}</dt>
+              <dd>
+                <a
+                  className="text-link"
+                  href={c.href}
+                  download={c.download}
+                  {...(c.external ? { target: '_blank', rel: 'noreferrer' } : {})}
+                >
+                  {c.value}
+                </a>
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   )

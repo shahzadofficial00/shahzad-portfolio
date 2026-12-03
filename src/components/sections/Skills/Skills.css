@@ -1,17 +1,9 @@
-.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 18px; margin-top: 48px; }
-.skill-group { padding: 26px; }
-.skill-group b { font-size: 16px; }
-.skill-group .tech { margin-top: 16px; }
-
-.edu { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
-.edu-item { display: flex; gap: 16px; align-items: center; padding: 22px 26px; }
-.edu-icon { font-size: 26px; }
-.edu-item div { display: flex; flex-direction: column; }
-.edu-item span { color: var(--muted); font-size: 14px; }
+.skill-rows { border-top: 1px solid var(--line); }
+.skill-rows div { display: grid; grid-template-columns: 200px 1fr; gap: 32px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.skill-rows dt { color: var(--dim); }
+.skill-rows dd { color: var(--text); }
+.edu-title { font-size: 19px; font-weight: 600; margin: 56px 0 16px; }
 
 @media (max-width: 760px) {
-  .edu { grid-template-columns: 1fr; }
-}
-@media (max-width: 480px) {
-  .skills { grid-template-columns: 1fr; }
+  .skill-rows div { grid-template-columns: 1fr; gap: 2px; }
 }

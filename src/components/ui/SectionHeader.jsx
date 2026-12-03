@@ -1,10 +1,10 @@
 import './SectionHeader.css'
 
-export default function SectionHeader({ eyebrow, title }) {
+export default function SectionHeader({ title, lead }) {
   return (
-    <>
-      <p className="eyebrow reveal">{eyebrow}</p>
-      <h2 className="reveal">{title}</h2>
-    </>
+    <div className="section-header">
+      <h2>{title}</h2>
+      {lead && <p>{lead}</p>}
+    </div>
   )
 }

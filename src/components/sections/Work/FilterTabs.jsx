@@ -4,7 +4,7 @@ const count = (id) => (id === 'all' ? projects.length : projects.filter((p) => p
 
 export default function FilterTabs({ active, onChange }) {
   return (
-    <div className="filters reveal" role="tablist">
+    <div className="filters" role="tablist">
       {categories.map((c) => (
         <button key={c.id} role="tab" aria-selected={active === c.id} className={active === c.id ? 'on' : ''} onClick={() => onChange(c.id)}>
           {c.label}

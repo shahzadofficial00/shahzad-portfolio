@@ -1,0 +1,5 @@
+.theme-toggle {
+  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 8px;
+  background: none; border: 1px solid var(--line); color: var(--muted); transition: color .15s, border-color .15s;
+}
+.theme-toggle:hover { color: var(--text); border-color: var(--dim); }

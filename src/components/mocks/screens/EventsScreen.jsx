@@ -15,7 +15,7 @@ export default function EventsScreen() {
       </div>
       {events.map((e) => (
         <div className="event" key={e.title}>
-          <div className="event-img" style={{ background: `linear-gradient(135deg, ${e.color}, #0b0a18)` }} />
+          <div className="event-img" style={{ background: e.color, opacity: 0.75 }} />
           <b>{e.title}</b><span>{e.where}</span>
         </div>
       ))}

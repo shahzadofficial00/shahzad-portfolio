@@ -6,7 +6,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="container footer-inner">
         <span>© {new Date().getFullYear()} {profile.name}</span>
-        <span>Built with React & Vite</span>
+        <span>{profile.location}</span>
       </div>
     </footer>
   )

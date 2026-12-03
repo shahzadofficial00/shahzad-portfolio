@@ -1,0 +1,28 @@
+.contact {
+  position: relative; overflow: hidden; text-align: center; padding: 80px 40px; border-radius: 30px;
+  border: 1px solid rgba(166, 136, 255, .25);
+  background: linear-gradient(160deg, rgba(113, 80, 219, .22), rgba(38, 19, 134, .18) 50%, rgba(7, 6, 14, .4));
+}
+.contact > * { position: relative; }
+.contact .g3 { position: absolute; width: 500px; height: 300px; background: rgba(113, 80, 219, .35); top: -150px; left: 50%; transform: translateX(-50%); }
+.contact h2, .contact .muted-p { margin-inline: auto; }
+.contact-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 34px; }
+
+.contact-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 50px; text-align: left; }
+.contact-grid a {
+  display: flex; flex-direction: column; min-width: 0; padding: 18px 20px; border-radius: 14px;
+  border: 1px solid var(--line); background: rgba(7, 6, 14, .5); transition: border-color .2s;
+}
+.contact-grid a:hover { border-color: rgba(166, 136, 255, .5); }
+.contact-grid small { color: var(--dim); font-size: 12px; text-transform: uppercase; letter-spacing: .1em; }
+.contact-grid b { font-size: 14.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+@media (max-width: 1000px) {
+  .contact-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 760px) {
+  .contact { padding: 60px 22px; }
+}
+@media (max-width: 480px) {
+  .contact-grid { grid-template-columns: 1fr; }
+}

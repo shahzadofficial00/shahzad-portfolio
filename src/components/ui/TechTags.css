@@ -1,0 +1,5 @@
+.tech { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.tech span {
+  font-family: var(--mono); font-size: 12.5px; padding: 5px 11px; border-radius: 8px;
+  background: var(--card-2); border: 1px solid var(--line); color: #cfcce3;
+}

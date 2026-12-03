@@ -2,12 +2,13 @@ import { categories } from '../../../data/projects.js'
 import { screens } from '../../mocks/index.js'
 import TechTags from '../../ui/TechTags.jsx'
 
-export default function ProjectCard({ project: p }) {
+export default function ProjectCard({ project: p, index = 0 }) {
   const category = categories.find((c) => c.id === p.category)
   const Screen = screens[p.mock]
 
   return (
-    <article className="project">
+    // stagger only across a row (2 columns), so cards further down don't wait
+    <article className="project" data-reveal="scale" style={{ '--i': index % 2 }}>
       <div className="project-visual">{Screen && <Screen />}</div>
       <div className="project-body">
         <p className="project-category">{category.label}</p>

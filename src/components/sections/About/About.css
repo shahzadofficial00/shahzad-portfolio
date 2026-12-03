@@ -2,7 +2,12 @@
 .about-text { display: grid; gap: 18px; color: var(--muted); font-size: 17px; max-width: 640px; }
 
 .facts { border-top: 1px solid var(--line); margin-top: 8px; }
-.facts div { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.facts div { position: relative; display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.facts div::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--accent);
+  transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease-out);
+}
+.facts div:hover::after { transform: scaleX(1); }
 .facts dt { color: var(--dim); }
 .facts dd { font-weight: 500; text-align: right; }
 

@@ -8,7 +8,7 @@ export default function Experience() {
     <section id="experience" className="section">
       <div className="container">
         <SectionHeader title="Experience" />
-        <div className="jobs">
+        <div className="jobs" data-reveal-group>
           {experience.map((job) => <ExperienceItem key={job.company} job={job} />)}
         </div>
       </div>

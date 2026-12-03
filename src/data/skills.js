@@ -8,6 +8,6 @@ export const skills = [
 ]
 
 export const education = [
-  { title: 'BS Computer Science', place: 'Virtual University of Pakistan' },
+  { title: 'BS Computer Science', place: 'Virtual University of Pakistan', status: 'In progress' },
   { title: 'Diploma of Associate Engineering (IT)', place: 'Government College of Technology' },
 ]

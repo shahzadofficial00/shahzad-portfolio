@@ -1,3 +1,9 @@
 .section-header { margin-bottom: 44px; }
-.section-header h2 { font-size: 28px; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
+.section-header h2 { position: relative; font-size: 28px; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; padding-top: 18px; }
+/* short accent rule that draws in when the header is revealed */
+.section-header h2::before {
+  content: ''; position: absolute; top: 0; left: 0; width: 32px; height: 2px; border-radius: 2px; background: var(--accent);
+  transform-origin: left; transition: transform 1s var(--ease-out) .25s;
+}
+.js .section-header:not(.is-visible) h2::before { transform: scaleX(0); }
 .section-header p { color: var(--muted); margin-top: 10px; max-width: 620px; }

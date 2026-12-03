@@ -5,6 +5,41 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Shahzad Sarwar — AI Engineer & Full-Stack Developer</title>
     <meta name="description" content="Shahzad Sarwar builds production AI agents, mobile apps, web dashboards and the AWS infrastructure they run on." />
+    <meta name="theme-color" content="#3b25a8" />
+    <link rel="canonical" href="https://shahzadofficial00.github.io/shahzad-portfolio/" />
+
+    <!-- link previews (LinkedIn, WhatsApp, Slack, X) -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Shahzad Sarwar" />
+    <meta property="og:title" content="Shahzad Sarwar — AI Engineer & Full-Stack Developer" />
+    <meta property="og:description" content="Production AI agents, mobile apps, web dashboards and AWS infrastructure. Available immediately — remote or on-site in Lahore." />
+    <meta property="og:url" content="https://shahzadofficial00.github.io/shahzad-portfolio/" />
+    <meta property="og:image" content="https://shahzadofficial00.github.io/shahzad-portfolio/profile.jpg" />
+    <meta property="og:image:alt" content="Photo of Shahzad Sarwar" />
+    <meta property="profile:first_name" content="Shahzad" />
+    <meta property="profile:last_name" content="Sarwar" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Shahzad Sarwar — AI Engineer & Full-Stack Developer" />
+    <meta name="twitter:description" content="Production AI agents, mobile apps, web dashboards and AWS infrastructure." />
+    <meta name="twitter:image" content="https://shahzadofficial00.github.io/shahzad-portfolio/profile.jpg" />
+
+    <!-- structured data so search engines understand who this page is about -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Shahzad Sarwar",
+        "jobTitle": "AI Engineer",
+        "url": "https://shahzadofficial00.github.io/shahzad-portfolio/",
+        "image": "https://shahzadofficial00.github.io/shahzad-portfolio/profile.jpg",
+        "email": "mailto:shahzadsarwarofficial@gmail.com",
+        "address": { "@type": "PostalAddress", "addressLocality": "Lahore", "addressCountry": "PK" },
+        "worksFor": { "@type": "Organization", "name": "Jaeno AI" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Virtual University of Pakistan" },
+        "knowsAbout": ["AI agents", "LangGraph", "LangChain", "React Native", "Flutter", "React", "TypeScript", "Python", "AWS", "Supabase"],
+        "sameAs": ["https://www.linkedin.com/in/shahzad-sarwar-29772b301", "https://github.com/shahzadofficial00"]
+      }
+    </script>
     <script>
       // Set the theme before first paint so there's no flash (see src/hooks/useTheme.js).
       try {
@@ -12,6 +47,7 @@
         if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
         document.documentElement.dataset.theme = t
       } catch (e) {}
+      document.documentElement.classList.add('js') // enables scroll-reveal styles (src/styles/motion.css)
     </script>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

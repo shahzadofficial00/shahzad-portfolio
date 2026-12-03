@@ -1,9 +1,21 @@
 .skill-rows { border-top: 1px solid var(--line); }
-.skill-rows div { display: grid; grid-template-columns: 200px 1fr; gap: 32px; padding: 16px 0; border-bottom: 1px solid var(--line); }
-.skill-rows dt { color: var(--dim); }
+.skill-rows div {
+  position: relative; display: grid; grid-template-columns: 200px 1fr; gap: 32px; padding: 16px 0; border-bottom: 1px solid var(--line);
+}
+.skill-rows div::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--accent);
+  transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease-out);
+}
+.skill-rows div:hover::after { transform: scaleX(1); }
+.skill-rows dt { color: var(--dim); transition: color .3s; }
+.skill-rows div:hover dt { color: var(--accent); }
 .skill-rows dd { color: var(--text); }
 .edu-title { font-size: 19px; font-weight: 600; margin: 56px 0 16px; }
 
 @media (max-width: 760px) {
   .skill-rows div { grid-template-columns: 1fr; gap: 2px; }
+}
+.edu-status {
+  margin-left: 10px; padding: 2px 9px; border-radius: 99px; font-size: 12px; font-weight: 500; vertical-align: 2px;
+  color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent);
 }

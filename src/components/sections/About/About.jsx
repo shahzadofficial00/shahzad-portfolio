@@ -8,7 +8,7 @@ export default function About() {
       <div className="container about">
         <div>
           <SectionHeader title="About" />
-          <div className="about-text">
+          <div className="about-text" data-reveal>
             <p>
               I started out as an app developer, building React Native apps for Android and iOS and taking them through
               Play Store and App Store review. In July 2025 I moved into AI engineering at Jaeno AI, where I build the AI
@@ -22,9 +22,9 @@ export default function About() {
             </p>
           </div>
         </div>
-        <dl className="facts">
+        <dl className="facts" data-reveal-group>
           {facts.map((f) => (
-            <div key={f.label}>
+            <div key={f.label} data-reveal="left">
               <dt>{f.label}</dt>
               <dd>{f.value}</dd>
             </div>

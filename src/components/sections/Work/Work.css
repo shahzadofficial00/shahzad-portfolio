@@ -1,29 +1,59 @@
 /* filters */
-.filters { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 32px; border-bottom: 1px solid var(--line); }
+.filters { position: relative; display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 32px; border-bottom: 1px solid var(--line); }
 .filters button {
   display: inline-flex; align-items: center; gap: 6px; padding: 10px 14px; margin-bottom: -1px;
-  background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); font-size: 15px;
+  background: none; border: 0; color: var(--muted); font-size: 15px; transition: color .2s;
 }
-.filters button span { color: var(--dim); font-size: 13px; }
+.filters button span {
+  color: var(--dim); font-size: 12px; padding: 1px 7px; border-radius: 99px; background: var(--panel);
+  transition: background-color .3s, color .3s;
+}
 .filters button:hover { color: var(--text); }
-.filters button.on { color: var(--text); border-bottom-color: var(--text); font-weight: 500; }
+.filters button.on { color: var(--text); font-weight: 500; }
+.filters button.on span { background: var(--accent); color: var(--on-text); }
+.filters-bar {
+  position: absolute; top: 0; left: 0; height: 2px; border-radius: 2px; background: var(--text); pointer-events: none;
+  transition: transform .5s var(--ease-out), width .5s var(--ease-out);
+}
 
 /* cards */
 .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
-.project { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+.project {
+  display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden;
+}
+/* hover lift uses `translate` so it doesn't clash with the scroll-reveal, which animates `transform` */
+.project { transition: translate .5s var(--ease-out), box-shadow .5s var(--ease-out), border-color .3s; }
+.js .project[data-reveal] {
+  transition:
+    opacity var(--dur) var(--ease-out) calc(var(--i, 0) * var(--stagger)),
+    transform var(--dur) var(--ease-out) calc(var(--i, 0) * var(--stagger)),
+    translate .5s var(--ease-out), box-shadow .5s var(--ease-out), border-color .3s;
+}
+.project:hover {
+  translate: 0 -6px; border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+  box-shadow: 0 28px 50px -28px color-mix(in srgb, var(--accent) 40%, rgba(0, 0, 0, .4));
+}
 
 .project-visual {
   position: relative; height: 300px; display: grid; place-items: center; overflow: hidden;
   background: var(--panel); border-bottom: 1px solid var(--line);
 }
+.project-visual > * { transition: transform .8s var(--ease-out); }
 /* phones sit low and are cut off at the bottom; windows and diagrams sit centred */
 .project-visual > .phone { transform: translateY(56px) scale(.84); }
 .project-visual > .browser, .project-visual > .terminal, .project-visual > .mlchart { width: 86%; transform: scale(.92); }
 .project-visual > .arch { transform: scale(.9); }
+/* on hover the illustration lifts slightly towards the viewer */
+.project:hover .project-visual > .phone { transform: translateY(36px) scale(.87); }
+.project:hover .project-visual > .browser,
+.project:hover .project-visual > .terminal,
+.project:hover .project-visual > .mlchart { transform: scale(.96); }
+.project:hover .project-visual > .arch { transform: scale(.94); }
 
 .project-body { padding: 24px 26px 28px; display: flex; flex-direction: column; flex: 1; }
 .project-category { font-size: 13px; color: var(--dim); font-weight: 500; }
-.project-body h3 { font-size: 20px; font-weight: 600; letter-spacing: -.01em; margin: 4px 0 8px; }
+.project-body h3 { font-size: 20px; font-weight: 600; letter-spacing: -.01em; margin: 4px 0 8px; transition: color .3s; }
+.project:hover h3 { color: var(--accent); }
 .project-tagline { color: var(--text); margin-bottom: 14px; }
 .project-body ul { display: grid; gap: 6px; padding-left: 18px; color: var(--muted); font-size: 15px; }
 .project-body li::marker { color: var(--dim); }

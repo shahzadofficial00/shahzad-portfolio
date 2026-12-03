@@ -1,13 +1,21 @@
 .contact-email {
   display: inline-block; font-size: clamp(22px, 3.4vw, 34px); font-weight: 600; letter-spacing: -.02em;
-  border-bottom: 2px solid var(--text); padding-bottom: 2px; word-break: break-all;
+  padding-bottom: 4px; word-break: break-all;
+  /* two stacked underlines: the accent one wipes in over the plain one on hover */
+  background:
+    linear-gradient(var(--accent), var(--accent)) left bottom / 0% 2px no-repeat,
+    linear-gradient(var(--text), var(--text)) left bottom / 100% 2px no-repeat;
+  transition: color .3s, background-size .6s var(--ease-out);
 }
-.contact-email:hover { color: var(--accent); border-color: var(--accent); }
+.contact-email:hover { color: var(--accent); background-size: 100% 2px, 100% 2px; }
 
-.contact-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 48px; }
+.contact-list { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; margin-top: 48px; }
 .contact-list dt { color: var(--dim); font-size: 14px; margin-bottom: 4px; }
 
-@media (max-width: 860px) {
+@media (max-width: 960px) {
+  .contact-list { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 640px) {
   .contact-list { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 480px) {

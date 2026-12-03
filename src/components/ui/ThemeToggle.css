@@ -1,5 +1,9 @@
 .theme-toggle {
-  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 8px;
-  background: none; border: 1px solid var(--line); color: var(--muted); transition: color .15s, border-color .15s;
+  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 8px; overflow: hidden;
+  background: none; border: 1px solid var(--line); color: var(--muted);
+  transition: color .2s, border-color .2s, transform .3s var(--ease-spring);
 }
-.theme-toggle:hover { color: var(--text); border-color: var(--dim); }
+.theme-toggle:hover { color: var(--text); border-color: var(--dim); transform: rotate(-12deg); }
+.theme-toggle:active { transform: scale(.92); }
+.theme-icon { display: grid; animation: icon-spin .6s var(--ease-spring); }
+@keyframes icon-spin { from { opacity: 0; transform: rotate(-90deg) scale(.5); } to { opacity: 1; transform: none; } }

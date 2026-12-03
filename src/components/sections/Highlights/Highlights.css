@@ -1,0 +1,13 @@
+.highlights { border-top: 1px solid var(--line); padding: 44px 0; }
+.highlights-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+/* number on top, label underneath (dt/dd order kept for screen readers) */
+.highlights-grid div { display: flex; flex-direction: column-reverse; gap: 6px; }
+.highlights-grid dd {
+  font-size: clamp(30px, 4vw, 40px); font-weight: 700; letter-spacing: -.03em; line-height: 1;
+  font-variant-numeric: tabular-nums; color: var(--text);
+}
+.highlights-grid dt { color: var(--muted); font-size: 14px; line-height: 1.45; max-width: 220px; }
+
+@media (max-width: 860px) {
+  .highlights-grid { grid-template-columns: repeat(2, 1fr); gap: 28px 24px; }
+}

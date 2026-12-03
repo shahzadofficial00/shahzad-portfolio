@@ -7,21 +7,21 @@ export default function Skills() {
     <section id="skills" className="section">
       <div className="container">
         <SectionHeader title="Skills" />
-        <dl className="skill-rows">
+        <dl className="skill-rows" data-reveal-group>
           {skills.map((g) => (
-            <div key={g.group}>
+            <div key={g.group} data-reveal="left">
               <dt>{g.group}</dt>
               <dd>{g.items.join(', ')}</dd>
             </div>
           ))}
         </dl>
 
-        <h3 className="edu-title">Education</h3>
-        <dl className="skill-rows">
+        <h3 className="edu-title" data-reveal>Education</h3>
+        <dl className="skill-rows" data-reveal-group>
           {education.map((e) => (
-            <div key={e.title}>
+            <div key={e.title} data-reveal="left">
               <dt>{e.place}</dt>
-              <dd>{e.title}</dd>
+              <dd>{e.title}{e.status && <span className="edu-status">{e.status}</span>}</dd>
             </div>
           ))}
         </dl>

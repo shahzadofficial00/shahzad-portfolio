@@ -39,12 +39,20 @@
   background: var(--panel); border-bottom: 1px solid var(--line);
 }
 .project-visual > * { transition: transform .8s var(--ease-out); }
-/* phones sit low and are cut off at the bottom; windows and diagrams sit centred */
-.project-visual > .phone { transform: translateY(56px) scale(.84); }
+/* phones are cut off at the bottom; windows and diagrams sit centred */
+.project-visual > .phone { transform: translateY(-16px) scale(.84); }
+/* the chat area ends just above the card's bottom edge and sticks to its bottom, like a chat app:
+   new messages push older ones up, so the latest reply or card is always in view */
+.project-visual .phone-body {
+  flex: 0 0 190px; justify-content: flex-end;
+  /* messages fade out under the header as they scroll off, instead of being cut sharply */
+  mask-image: linear-gradient(to bottom, transparent 6px, #000 40px);
+}
+.project-visual .phone-body > * { flex-shrink: 0; }
 .project-visual > .browser, .project-visual > .terminal, .project-visual > .mlchart { width: 86%; transform: scale(.92); }
 .project-visual > .arch { transform: scale(.9); }
 /* on hover the illustration lifts slightly towards the viewer */
-.project:hover .project-visual > .phone { transform: translateY(36px) scale(.87); }
+.project:hover .project-visual > .phone { transform: translateY(-20px) scale(.86); }
 .project:hover .project-visual > .browser,
 .project:hover .project-visual > .terminal,
 .project:hover .project-visual > .mlchart { transform: scale(.96); }
@@ -61,4 +69,13 @@
 
 @media (max-width: 860px) {
   .projects { grid-template-columns: 1fr; }
+}
+
+/* phones: smaller terminal text and diagram boxes so nothing is cut off at the right edge */
+@media (max-width: 480px) {
+  .project-visual > .browser, .project-visual > .terminal, .project-visual > .mlchart { width: 96%; }
+  .project-visual .terminal pre { font-size: 10px; padding: 14px; }
+  .project-visual > .arch { transform: none; max-width: 96%; padding: 22px 12px 36px; }
+  .project-visual .arch-row { gap: 6px; flex-wrap: wrap; }
+  .project-visual .node { padding: 7px 9px; font-size: 10px; }
 }

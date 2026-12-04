@@ -10,6 +10,30 @@ export const categories = [
 export const projects = [
   {
     category: 'ai',
+    title: 'Multilingual AI Agents for Local Businesses',
+    tagline: 'Ten AI chat agents that act as the front desk for local businesses, each set up from a single YAML file.',
+    points: [
+      'Serve salons, restaurants, clinics, gyms, car auctions and more from one async Python service on AWS EC2.',
+      'Reply in English, Urdu and Roman Urdu, and send menus, bookings, live auctions and order confirmations as interactive cards, each checked against the app’s schema before sending.',
+      'Guardrails block spam, prompt injection, prompt leaks and sharing of payment details, without any extra model calls.',
+    ],
+    tech: ['Python', 'asyncio', 'matrix-nio', 'OpenRouter', 'Tool calling', 'AWS EC2', 'systemd'],
+    mock: 'agentsPlatform',
+  },
+  {
+    category: 'ai',
+    title: 'Brands Bureau Event Agent',
+    tagline: 'One shared AI agent that answers customers for many event businesses, each from its own owner’s setup.',
+    points: [
+      'Owners set up their profile, packages, availability and FAQs in a web portal, and the agent answers from that alone; one owner can never see another’s data.',
+      'Sends price quotes as cards that customers can accept or decline, and owners can choose to approve or edit each quote first.',
+      'Hands the chat to the owner when it can’t answer, and tracks AI cost per reply so a bot pauses at its spending limit.',
+    ],
+    tech: ['Python', 'LangGraph', 'matrix-nio', 'Supabase', 'Tool calling'],
+    mock: 'eventAgent',
+  },
+  {
+    category: 'ai',
     title: 'ADRYD Sales Agent',
     tagline: 'A chat agent that helps customers find and book billboard space across Pakistan.',
     points: [
@@ -59,8 +83,8 @@ export const projects = [
   },
   {
     category: 'cloud',
-    title: 'Jaeno Infrastructure on AWS',
-    tagline: 'The servers the Jaeno app runs on, set up and maintained by me.',
+    title: 'Jaeno Servers on AWS',
+    tagline: 'The development and production servers the Jaeno app runs on, set up and maintained by me.',
     points: [
       'Matrix Synapse homeserver with PostgreSQL, Nginx and SSL, and a push notification gateway.',
       'OTP sign-up and usage-metering services running under systemd.',
@@ -68,6 +92,30 @@ export const projects = [
     ],
     tech: ['AWS EC2', 'Ubuntu', 'PostgreSQL', 'Nginx', 'Docker', 'systemd'],
     mock: 'cloud',
+  },
+  {
+    category: 'cloud',
+    title: 'Jaeno Agents Server',
+    tagline: 'A separate AWS server for the AI agents, so a problem with an agent can never slow down chat for users.',
+    points: [
+      'Runs all agents as one systemd service that starts on boot, restarts itself after a crash and has a memory limit.',
+      'Checks GitHub every 2 minutes, tests new code on the server first, and rolls back automatically if the tests fail.',
+      'Secrets and chat memory stay only on the server, and it reads the private repo through a read-only deploy key.',
+    ],
+    tech: ['AWS EC2', 'Ubuntu', 'systemd', 'Python', 'GitHub'],
+    mock: 'agentsServer',
+  },
+  {
+    category: 'cloud',
+    title: 'Brands Bureau Portal on AWS Amplify',
+    tagline: 'Hosting for the portal where business owners set up their AI agents.',
+    points: [
+      'Builds from GitHub on every push; if a test or the build fails, the old version stays online.',
+      'Custom subdomain with an Amplify-managed SSL certificate, while the main domain stays on the existing WordPress site.',
+      'Security headers on every page (no framing, HSTS, nosniff), and routing rules so deep links and password-reset links work.',
+    ],
+    tech: ['AWS Amplify', 'React', 'TypeScript', 'Vite', 'GitHub'],
+    mock: 'amplify',
   },
   {
     category: 'mobile',
@@ -90,6 +138,17 @@ export const projects = [
     ],
     tech: ['Flutter Web', 'Supabase', 'PostgreSQL'],
     mock: 'ownerDash',
+  },
+  {
+    category: 'ai',
+    title: 'Udhar Khata Agent',
+    tagline: 'An AI credit tracker that lets shopkeepers manage customer credit by chatting in Urdu or English.',
+    points: [
+      'Records credit and payments from plain messages like “Ali ko 1200 ka kapra diya”, with 9 tools for balances, overdue lists and monthly reports.',
+      'Sends a morning summary and automatic WhatsApp reminders to customers 30+ days overdue, never reminding anyone twice in a week.',
+    ],
+    tech: ['Python', 'LangChain', 'Gemini', 'Supabase', 'FastAPI'],
+    mock: 'udhar',
   },
   {
     category: 'ai',

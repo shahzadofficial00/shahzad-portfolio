@@ -34,6 +34,18 @@ export const projects = [
   },
   {
     category: 'ai',
+    title: 'Padel Court Booking Agent',
+    tagline: 'Books, moves and cancels padel courts in chat, and keeps the arena’s staff in the loop. In progress.',
+    points: [
+      'Double bookings are blocked by the database itself, and prices and booking rules are enforced in code, never left to the AI model.',
+      'Sends a reminder before each game and asks “Coming?”; if there’s no reply, staff are told to call the customer.',
+      'Staff manage bookings, block courts and answer group or event requests from their own chat room; over 300 automated tests.',
+    ],
+    tech: ['Python', 'LangGraph', 'matrix-nio', 'Supabase', 'PostgreSQL', 'pytest'],
+    mock: 'padelAgent',
+  },
+  {
+    category: 'ai',
     title: 'ADRYD Sales Agent',
     tagline: 'A chat agent that helps customers find and book billboard space across Pakistan.',
     points: [
@@ -55,6 +67,18 @@ export const projects = [
     ],
     tech: ['Python', 'Agno', 'Whisper', 'Docker', 'pytest'],
     mock: 'cafeAgent',
+  },
+  {
+    category: 'ai',
+    title: 'Furniture Showroom Agent',
+    tagline: 'A showroom assistant that helps visitors choose furniture and reserve it in chat, built as a demo for a furniture expo.',
+    points: [
+      'Shows products as photo cards and answers questions on prices, sizes, materials, delivery and care, in English and Roman Urdu.',
+      'A three-question “help me choose” quiz picks products by room, budget and style, without any AI model calls.',
+      'Visitors can reserve a product with no payment; prices come only from the database, and 149 automated tests cover the agent.',
+    ],
+    tech: ['Python', 'LangGraph', 'LangChain', 'matrix-nio', 'SQLite', 'pytest'],
+    mock: 'furnitureAgent',
   },
   {
     category: 'mobile',

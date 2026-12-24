@@ -5,6 +5,8 @@ import SalesAgentScreen from './screens/SalesAgentScreen.jsx'
 import CafeAgentScreen from './screens/CafeAgentScreen.jsx'
 import AgentsPlatformScreen from './screens/AgentsPlatformScreen.jsx'
 import EventAgentScreen from './screens/EventAgentScreen.jsx'
+import PadelAgentScreen from './screens/PadelAgentScreen.jsx'
+import FurnitureAgentScreen from './screens/FurnitureAgentScreen.jsx'
 import UdharScreen from './screens/UdharScreen.jsx'
 import JaenoAppScreen from './screens/JaenoAppScreen.jsx'
 import AdminDashboardScreen from './screens/AdminDashboardScreen.jsx'
@@ -22,6 +24,8 @@ export const screens = {
   cafeAgent: CafeAgentScreen,
   agentsPlatform: AgentsPlatformScreen,
   eventAgent: EventAgentScreen,
+  padelAgent: PadelAgentScreen,
+  furnitureAgent: FurnitureAgentScreen,
   udhar: UdharScreen,
   jaenoApp: JaenoAppScreen,
   dashboard: AdminDashboardScreen,

@@ -11,9 +11,9 @@ export const projects = [
   {
     category: 'ai',
     title: 'Multilingual AI Agents for Local Businesses',
-    tagline: 'Ten AI chat agents that act as the front desk for local businesses, each set up from a single YAML file.',
+    tagline: 'Ten demo AI chat agents that show how a front desk could work for local businesses, each set up from a single YAML file.',
     points: [
-      'Serve salons, restaurants, clinics, gyms, car auctions and more from one async Python service on AWS EC2.',
+      'Cover salons, restaurants, clinics, gyms, car auctions and more from one async Python service on AWS EC2.',
       'Reply in English, Urdu and Roman Urdu, and send menus, bookings, live auctions and order confirmations as interactive cards, each checked against the app’s schema before sending.',
       'Guardrails block spam, prompt injection, prompt leaks and sharing of payment details, without any extra model calls.',
     ],
@@ -35,7 +35,7 @@ export const projects = [
   {
     category: 'ai',
     title: 'Padel Court Booking Agent',
-    tagline: 'Books, moves and cancels padel courts in chat, and keeps the arena’s staff in the loop. In progress.',
+    tagline: 'Books, moves and cancels padel courts in chat, and keeps the arena’s staff in the loop.',
     points: [
       'Double bookings are blocked by the database itself, and prices and booking rules are enforced in code, never left to the AI model.',
       'Sends a reminder before each game and asks “Coming?”; if there’s no reply, staff are told to call the customer.',
@@ -180,7 +180,7 @@ export const projects = [
     tagline: 'An agent that plans a research question, searches the web and writes up what it finds.',
     points: [
       'Web search with Tavily, and memory across sessions stored in Supabase.',
-      'Streamlit interface for asking questions and reading reports. In progress.',
+      'Streamlit interface for asking questions and reading reports.',
     ],
     tech: ['Python', 'LangGraph', 'Tavily', 'Streamlit'],
     mock: 'terminal',
